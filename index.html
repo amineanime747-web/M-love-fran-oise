@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --bg-glass: rgba(255, 255, 255, 0.85); /* More opaque for better readability */
+            --shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .bg-heart {
+            position: absolute;
+            top: -10vh;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+            z-index: 0;
+        }
+
+        /* Main Glass Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255,255,255,0.9);
+            border-radius: 25px;
+            padding: 30px 20px;
+            width: 90%;
+            max-width: 500px; /* Kept compact for better mobile view */
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: height 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem; /* Adjusted for mobile */
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons Container */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Space between buttons */
+            margin-top: 20px;
+            position: relative;
+            min-height: 60px; /* Prevent layout shift when buttons move */
+        }
+
+        .btn {
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap; /* Keep text on one line */
+            z-index: 100;
+        }
+
+        .btn-yes {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-no {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Screens logic */
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+
+        /* Letter Styling */
+        .letter-text {
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+            background: rgba(255,255,255,0.6);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            max-height: 50vh; /* Scroll if too long on small phones */
+            overflow-y: auto;
+        }
+
+        .signature {
+            font-family: 'Sacramento', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        /* Keyframes */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 25px 15px; width: 92%; }
+            .btn { padding: 10px 20px; font-size: 0.9rem; }
+            .buttons { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        
+        <div id="screen-1" class="screen active">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/nB_Kj1XqA_QAAAAj/mocha-bear-hearts.gif" alt="Cute Bear">
+            </div>
+            <h1>Would you be my Valentine, Françoise, my baby?</h1>
+            
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="goToStep2()">YES ❤️</button>
+                <button class="btn btn-no" id="btn-no-1" onmouseover="moveNoButton()" ontouchstart="moveNoButton()">NO</button>
+            </div>
+        </div>
+
+        <div id="screen-2" class="screen">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/JnBOe7uJ5OAAAAAj/tkthao219-bubududu.gif" alt="Propose Bear">
+            </div>
+            <h1>Would you be my wife, Françoise?</h1>
+            <p>(Try to catch the Yes!)</p>
+            
+            <div class="buttons" id="area-step-2">
+                <button class="btn btn-yes" id="btn-tricky-yes" onmouseover="moveYesButton()" ontouchstart="moveYesButton()" onclick="goToLetter()">YES 💍</button>
+                <button class="btn btn-no">NO</button>
+            </div>
+        </div>
+
+        <div id="screen-3" class="screen">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/gUiu1zyxfzYAAAAj/bear-kiss-bear-kisses.gif" alt="Kiss">
+            </div>
+            <h1>Happy Valentine's Day!</h1>
+            
+            <div class="letter-text">
+                <p>My Dearest Françoise,</p>
+                <p>
+                    I am so incredibly glad you accepted to be my Valentine. You truly are my everything. From the moment I first saw you, you took my heart, and you have kept me warm ever since.
+                </p>
+                <p>
+                    I love you more than words can explain. I wish I could give you the entire world because you deserve nothing less. Thank you for being my baby, my partner, and my best friend.
+                </p>
+                <p>Let's make this day amazing.</p>
+                
+                <div class="signature">
+                    The diver in your love,<br>
+                    Mohamed Amine
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LOGIC ---
+
+        // Variables for Step 2
+        let yesMoveCount = 0;
+        const maxMoves = 5; // How many times it runs away
+        const trickyYesBtn = document.getElementById('btn-tricky-yes');
+
+        // Function to go from Valentine -> Wife
+        function goToStep2() {
+            document.getElementById('screen-1').classList.remove('active');
+            document.getElementById('screen-2').classList.add('active');
+        }
+
+        // Function to go from Wife -> Letter
+        function goToLetter() {
+            // Only allow click if it stopped moving (moved 5 times)
+            if (yesMoveCount >= maxMoves) {
+                document.getElementById('screen-2').classList.remove('active');
+                document.getElementById('screen-3').classList.add('active');
+                createExplosion(); // Confetti
+            }
+        }
+
+        // 1. Move the NO button (Screen 1)
+        function moveNoButton() {
+            const btn = document.getElementById('btn-no-1');
+            const container = document.querySelector('.container');
+            
+            // Get random position within container bounds
+            const x = Math.random() * (container.offsetWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (container.offsetHeight - btn.offsetHeight - 20);
+
+            btn.style.position = 'absolute';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+        // 2. Move the YES button (Screen 2)
+        function moveYesButton() {
+            if (yesMoveCount < maxMoves) {
+                yesMoveCount++;
+                
+                // Move the button
+                const container = document.querySelector('.container');
+                // Ensure it stays inside the card
+                const x = (Math.random() * (container.offsetWidth - trickyYesBtn.offsetWidth - 40)) - (container.offsetWidth/2 - 60);
+                const y = (Math.random() * (container.offsetHeight - trickyYesBtn.offsetHeight - 40)) - (container.offsetHeight/2 - 60);
+
+                trickyYesBtn.style.transform = `translate(${x}px, ${y}px)`;
+            } else {
+                // After 5 moves, reset style so she can click it easily
+                trickyYesBtn.style.transform = `translate(0,0)`;
+                trickyYesBtn.style.boxShadow = "0 0 20px #ff4d6d"; // Glow to show it's ready
+                trickyYesBtn.innerText = "YES (Finally!) 💍";
+            }
+        }
+
+        // 3. Background Hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for(let i=0; i<15; i++){
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.style.width = Math.random() * 20 + 10 + 'px';
+                heart.style.height = heart.style.width;
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 10 + 10 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // 4. Explosion Effect
+        function createExplosion() {
+            const colors = ['#ff4d6d', '#ff758c', '#ffb3c1'];
+            for(let i=0; i<50; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.style.position = 'fixed';
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.zIndex = 1000;
+                heart.style.pointerEvents = 'none';
+                document.body.appendChild(heart);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 200 + 100;
+                
+                heart.animate([
+                    { transform: 'translate(-50%, -50%) scale(0)' },
+                    { transform: `translate(calc(-50% + ${Math.cos(angle)*velocity}px), calc(-50% + ${Math.sin(angle)*velocity}px)) scale(1)`, opacity: 0 }
+                ], { duration: 1000 }).onfinish = () => heart.remove();
+            }
+        }
+
+        createHearts();
+    </script>
+</body>
+</html>
+
